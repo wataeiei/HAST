@@ -1,0 +1,623 @@
+26-01-15 14:53:04 I __main__:main:59 | output log temp: /mnt/disk1T/liyijuan/self-training-for-sample-efficient-active-learning-main/mlruns/590591904755749169/606042f26e664681874eefb0b22027bb/tmp/out.log
+26-01-15 14:53:04 I a.u.logging:log_args:99 | Args:
+{
+    "config_module": "active_learning_lab.config.active_learning.self_training.arr_2024",
+    "options": {},
+    "general": {
+        "description": "\u5feb\u901f\u6d4b\u8bd5\u8fd0\u884c",
+        "tags": [],
+        "active_learner": "self-training",
+        "runs": 1,
+        "seed": 1003,
+        "max_reproducibility": false
+    },
+    "dataset": {
+        "dataset_name": "ag-news",
+        "dataset_kwargs": null
+    },
+    "classifier": {
+        "classifier_name": "transformer",
+        "validation_set_size": 0.1,
+        "classifier_kwargs": null
+    },
+    "active_learner": {
+        "num_queries": 10,
+        "query_size": 100,
+        "active_learner_kwargs": {
+            "self_training_method": "hast"
+        },
+        "initialization_strategy": "random",
+        "initialization_strategy_kwargs": null,
+        "query_strategy": "random",
+        "query_strategy_kwargs": null,
+        "validation_set_sampling": "random"
+    }
+}
+26-01-15 14:53:04 I a.u.logging:log_args:99 | Cli overrides:
+{
+    "general": {
+        "description": "\u5feb\u901f\u6d4b\u8bd5\u8fd0\u884c",
+        "runs": 1
+    },
+    "dataset": {
+        "dataset_name": "ag-news",
+        "dataset_kwargs": {}
+    },
+    "classifier": {
+        "classifier_name": "transformer",
+        "classifier_kwargs": {}
+    },
+    "active_learner": {
+        "active_learner_type": "self-training",
+        "active_learner_kwargs": {
+            "self_training_method": "hast"
+        },
+        "query_strategy": "random",
+        "query_strategy_kwargs": {},
+        "initialization_strategy_kwargs": {}
+    }
+}
+26-01-15 14:53:04 I a.u.logging:log_args:99 | Merged config:
+{
+    "experiment": {
+        "id": "590591904755749169",
+        "name": "arr24-self-training"
+    },
+    "general": {
+        "runs": 1,
+        "seed": 762671998,
+        "max_reproducibility": true,
+        "description": "\u5feb\u901f\u6d4b\u8bd5\u8fd0\u884c"
+    },
+    "active_learner": {
+        "active_learner_type": "self-training",
+        "active_learner_kwargs": {
+            "search_initial_model": false,
+            "reuse_model": false,
+            "self_training_method": "hast"
+        },
+        "num_queries": 10,
+        "query_size": 10,
+        "query_strategy": "random",
+        "query_strategy_kwargs": {},
+        "initialization_strategy": "balanced",
+        "initialization_strategy_kwargs": {
+            "num_instances": 30
+        },
+        "initial_model_selection": 0,
+        "validation_set_sampling": "stratified"
+    },
+    "classifier": {
+        "classifier_name": "transformer",
+        "validation_set_size": 0.1,
+        "classifier_kwargs": {
+            "transformer_model": "bert-base-uncased",
+            "mini_batch_size": 40,
+            "num_epochs": 15
+        }
+    },
+    "dataset": {
+        "dataset_kwargs": {
+            "max_length": 64
+        },
+        "dataset_name": "ag-news"
+    }
+}
+26-01-15 14:53:04 I __main__:main_inner:89 | torch.cuda.is_available(): True
+26-01-15 14:53:04 I __main__:main_inner:90 | torch.cuda.device_count(): 1
+26-01-15 14:53:04 I __main__:main_inner:92 | Orin
+26-01-15 14:53:04 I a.u.logging:log_experiment_info:88 | *
+26-01-15 14:53:04 I a.u.logging:log_experiment_info:89 | --------------------------------------------------------------------------------
+26-01-15 14:53:04 I a.u.logging:log_experiment_info:90 | Experiment: arr24-self-training (ID: 590591904755749169)
+26-01-15 14:53:04 I a.u.logging:log_experiment_info:91 | Active run: 606042f26e664681874eefb0b22027bb
+26-01-15 14:53:04 I a.u.logging:log_experiment_info:92 | --------------------------------------------------------------------------------
+26-01-15 14:53:04 D u.connectionpool:_new_conn:1003 | Starting new HTTPS connection (1): huggingface.co:443
+26-01-15 14:53:04 D u.connectionpool:_make_request:456 | https://config.mlflow-telemetry.io:443 "GET /3.8.1.json HTTP/1.1" 200 306
+26-01-15 14:53:06 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/ag_news/resolve/main/README.md HTTP/1.1" 307 0
+26-01-15 14:53:06 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/fancyzhx/ag_news/resolve/main/README.md HTTP/1.1" 307 0
+26-01-15 14:53:06 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /api/resolve-cache/datasets/fancyzhx/ag_news/eb185aade064a813bc0b7f42de02595523103ca4/README.md HTTP/1.1" 200 0
+26-01-15 14:53:06 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/ag_news.py HTTP/1.1" 307 0
+26-01-15 14:53:07 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/ag_news.py HTTP/1.1" 404 0
+26-01-15 14:53:07 D u.connectionpool:_new_conn:1003 | Starting new HTTPS connection (1): s3.amazonaws.com:443
+26-01-15 14:53:08 D u.connectionpool:_new_conn:1003 | Starting new HTTPS connection (1): api.mlflow-telemetry.io:443
+26-01-15 14:53:08 D u.connectionpool:_make_request:456 | https://s3.amazonaws.com:443 "HEAD /datasets.huggingface.co/datasets/datasets/ag_news/ag_news.py HTTP/1.1" 200 0
+26-01-15 14:53:09 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "GET /api/datasets/ag_news/revision/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 115
+26-01-15 14:53:09 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "GET /api/datasets/fancyzhx/ag_news/revision/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 3246
+26-01-15 14:53:09 D u.connectionpool:_make_request:456 | https://api.mlflow-telemetry.io:443 "POST /log HTTP/1.1" 200 30
+26-01-15 14:53:09 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/.huggingface.yaml HTTP/1.1" 307 0
+26-01-15 14:53:10 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/.huggingface.yaml HTTP/1.1" 404 0
+26-01-15 14:53:10 D u.connectionpool:_new_conn:1003 | Starting new HTTPS connection (1): datasets-server.huggingface.co:443
+26-01-15 14:53:11 D u.connectionpool:_make_request:456 | https://datasets-server.huggingface.co:443 "GET /info?dataset=ag_news HTTP/1.1" 404 None
+26-01-15 14:53:12 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "GET /api/datasets/ag_news/revision/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 115
+26-01-15 14:53:12 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "GET /api/datasets/fancyzhx/ag_news/revision/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 3246
+26-01-15 14:53:12 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "GET /api/datasets/ag_news/tree/eb185aade064a813bc0b7f42de02595523103ca4?recursive=False&expand=False HTTP/1.1" 307 140
+26-01-15 14:53:13 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "GET /api/datasets/fancyzhx/ag_news/tree/eb185aade064a813bc0b7f42de02595523103ca4?recursive=False&expand=False HTTP/1.1" 200 291
+26-01-15 14:53:13 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 117
+26-01-15 14:53:13 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/fancyzhx/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 235
+26-01-15 14:53:13 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "GET /api/datasets/ag_news/tree/eb185aade064a813bc0b7f42de02595523103ca4/data?recursive=False&expand=False HTTP/1.1" 307 145
+26-01-15 14:53:14 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "GET /api/datasets/fancyzhx/ag_news/tree/eb185aade064a813bc0b7f42de02595523103ca4/data?recursive=False&expand=False HTTP/1.1" 200 630
+26-01-15 14:53:14 D u.connectionpool:_new_conn:1003 | Starting new HTTPS connection (1): huggingface.co:443
+26-01-15 14:53:15 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "GET /api/datasets/ag_news/revision/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 115
+26-01-15 14:53:15 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "GET /api/datasets/fancyzhx/ag_news/revision/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 3246
+26-01-15 14:53:15 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 117
+26-01-15 14:53:16 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/fancyzhx/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 235
+26-01-15 14:53:16 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/dataset_infos.json HTTP/1.1" 307 0
+26-01-15 14:53:16 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/dataset_infos.json HTTP/1.1" 404 0
+26-01-15 14:53:17 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 117
+26-01-15 14:53:17 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/fancyzhx/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 235
+26-01-15 14:53:18 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 117
+26-01-15 14:53:18 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/fancyzhx/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 235
+26-01-15 14:53:18 D f._api:acquire:331 | Attempting to acquire lock 281468115111072 on /home/liyijuan/.cache/huggingface/datasets/_home_liyijuan_.cache_huggingface_datasets_ag_news_default_0.0.0_eb185aade064a813bc0b7f42de02595523103ca4.lock
+26-01-15 14:53:18 D f._api:acquire:334 | Lock 281468115111072 acquired on /home/liyijuan/.cache/huggingface/datasets/_home_liyijuan_.cache_huggingface_datasets_ag_news_default_0.0.0_eb185aade064a813bc0b7f42de02595523103ca4.lock
+26-01-15 14:53:18 D f.i.local:__init__:351 | open file: /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4/dataset_info.json
+26-01-15 14:53:18 D f._api:release:364 | Attempting to release lock 281468115111072 on /home/liyijuan/.cache/huggingface/datasets/_home_liyijuan_.cache_huggingface_datasets_ag_news_default_0.0.0_eb185aade064a813bc0b7f42de02595523103ca4.lock
+26-01-15 14:53:18 D f._api:release:367 | Lock 281468115111072 released on /home/liyijuan/.cache/huggingface/datasets/_home_liyijuan_.cache_huggingface_datasets_ag_news_default_0.0.0_eb185aade064a813bc0b7f42de02595523103ca4.lock
+26-01-15 14:53:18 D f._api:acquire:331 | Attempting to acquire lock 281468115858288 on /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4_builder.lock
+26-01-15 14:53:18 D f._api:acquire:334 | Lock 281468115858288 acquired on /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4_builder.lock
+26-01-15 14:53:18 D f.i.local:__init__:351 | open file: /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4/dataset_info.json
+26-01-15 14:53:18 D f._api:release:364 | Attempting to release lock 281468115858288 on /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4_builder.lock
+26-01-15 14:53:18 D f._api:release:367 | Lock 281468115858288 released on /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4_builder.lock
+26-01-15 14:53:19 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/ag_news/resolve/main/README.md HTTP/1.1" 307 0
+26-01-15 14:53:19 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/fancyzhx/ag_news/resolve/main/README.md HTTP/1.1" 307 0
+26-01-15 14:53:20 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /api/resolve-cache/datasets/fancyzhx/ag_news/eb185aade064a813bc0b7f42de02595523103ca4/README.md HTTP/1.1" 200 0
+26-01-15 14:53:20 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/ag_news.py HTTP/1.1" 307 0
+26-01-15 14:53:20 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/ag_news.py HTTP/1.1" 404 0
+26-01-15 14:53:20 D u.connectionpool:_get_conn:273 | Resetting dropped connection: s3.amazonaws.com
+26-01-15 14:53:22 D u.connectionpool:_make_request:456 | https://s3.amazonaws.com:443 "HEAD /datasets.huggingface.co/datasets/datasets/ag_news/ag_news.py HTTP/1.1" 200 0
+26-01-15 14:53:22 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/.huggingface.yaml HTTP/1.1" 307 0
+26-01-15 14:53:23 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/.huggingface.yaml HTTP/1.1" 404 0
+26-01-15 14:53:23 D u.connectionpool:_make_request:456 | https://datasets-server.huggingface.co:443 "GET /info?dataset=ag_news HTTP/1.1" 404 None
+26-01-15 14:53:23 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 117
+26-01-15 14:53:23 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/fancyzhx/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 235
+26-01-15 14:53:24 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 117
+26-01-15 14:53:24 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/fancyzhx/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 235
+26-01-15 14:53:24 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/dataset_infos.json HTTP/1.1" 307 0
+26-01-15 14:53:24 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/dataset_infos.json HTTP/1.1" 404 0
+26-01-15 14:53:25 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 117
+26-01-15 14:53:25 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/fancyzhx/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 235
+26-01-15 14:53:25 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 307 117
+26-01-15 14:53:25 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "POST /api/datasets/fancyzhx/ag_news/paths-info/eb185aade064a813bc0b7f42de02595523103ca4 HTTP/1.1" 200 235
+26-01-15 14:53:25 D f._api:acquire:331 | Attempting to acquire lock 281468116908928 on /home/liyijuan/.cache/huggingface/datasets/_home_liyijuan_.cache_huggingface_datasets_ag_news_default_0.0.0_eb185aade064a813bc0b7f42de02595523103ca4.lock
+26-01-15 14:53:25 D f._api:acquire:334 | Lock 281468116908928 acquired on /home/liyijuan/.cache/huggingface/datasets/_home_liyijuan_.cache_huggingface_datasets_ag_news_default_0.0.0_eb185aade064a813bc0b7f42de02595523103ca4.lock
+26-01-15 14:53:25 D f.i.local:__init__:351 | open file: /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4/dataset_info.json
+26-01-15 14:53:25 D f._api:release:364 | Attempting to release lock 281468116908928 on /home/liyijuan/.cache/huggingface/datasets/_home_liyijuan_.cache_huggingface_datasets_ag_news_default_0.0.0_eb185aade064a813bc0b7f42de02595523103ca4.lock
+26-01-15 14:53:25 D f._api:release:367 | Lock 281468116908928 released on /home/liyijuan/.cache/huggingface/datasets/_home_liyijuan_.cache_huggingface_datasets_ag_news_default_0.0.0_eb185aade064a813bc0b7f42de02595523103ca4.lock
+26-01-15 14:53:25 D f._api:acquire:331 | Attempting to acquire lock 281468115858864 on /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4_builder.lock
+26-01-15 14:53:25 D f._api:acquire:334 | Lock 281468115858864 acquired on /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4_builder.lock
+26-01-15 14:53:25 D f.i.local:__init__:351 | open file: /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4/dataset_info.json
+26-01-15 14:53:25 D f._api:release:364 | Attempting to release lock 281468115858864 on /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4_builder.lock
+26-01-15 14:53:25 D f._api:release:367 | Lock 281468115858864 released on /home/liyijuan/.cache/huggingface/datasets/ag_news/default/0.0.0/eb185aade064a813bc0b7f42de02595523103ca4_builder.lock
+26-01-15 14:53:25 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+26-01-15 14:53:25 I warnings:_showwarnmsg_impl:30 |   warnings.warn(
+26-01-15 14:53:26 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /bert-base-uncased/resolve/main/tokenizer_config.json HTTP/1.1" 200 0
+26-01-15 14:53:26 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/self-training-for-sample-efficient-active-learning-main/active_learning_lab/data/dataset_preprocessing.py:27: ExperimentalWarning: The function from_arrays is experimental and maybe subject to change soon.
+26-01-15 14:53:26 I warnings:_showwarnmsg_impl:30 |   return TransformersDataset.from_arrays(train_text, train_labels, tokenizer,
+26-01-15 14:54:20 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/self-training-for-sample-efficient-active-learning-main/active_learning_lab/data/dataset_preprocessing.py:29: ExperimentalWarning: The function from_arrays is experimental and maybe subject to change soon.
+26-01-15 14:54:20 I warnings:_showwarnmsg_impl:30 |   TransformersDataset.from_arrays(test_text, test_labels, tokenizer,
+26-01-15 14:54:28 I a.e.a.active_learning_experiment_builder:with_dataset:76 | Dataset info [train_size=108000, test_size=7600]
+26-01-15 14:54:28 I a.e.a.active_learning_experiment:__init__:224 | Initialization [strategy=balanced, shared=True]
+26-01-15 14:54:28 I a.e.a.active_learning_experiment:__init__:226 | Query strategy: random
+26-01-15 14:54:28 I a.e.a.active_learning_experiment:__init__:227 | Train dataset [length=108000, num_classes=4, type=<class 'small_text.integrations.transformers.datasets.TransformersDataset'>]
+26-01-15 14:54:28 I a.e.a.active_learning_logging:log_run_info:27 | #--------------------------------
+26-01-15 14:54:28 I a.e.a.active_learning_logging:log_run_info:28 | ## Split: 1 of 1
+26-01-15 14:54:28 I a.e.a.active_learning_logging:log_run_info:29 | ##   Train 108000 / Test 7600
+26-01-15 14:54:28 I a.e.a.active_learning_logging:log_run_info:30 | #--------------------------------
+26-01-15 14:54:28 I a.e.a.active_learning_experiment:_get_initial_indices:449 | Initial indices (30: [ 17809  75399  34618   3133  12417  97472  29860  34403  45822  90807
+  86821  41107  64780  26646  57402  46131  79144  79692  98516  21257
+ 103647  34931   4174 105143  86971  61120  27962  83325 105023   2764]
+26-01-15 14:54:28 I a.e.a.s.active_learner:_set_setfit_trainer_defaults:62 | __defaults__: (None, None, None, None, 'accuracy', None, <class 'sentence_transformers.losses.CosineSimilarityLoss.CosineSimilarityLoss'>, 5, 1, 2e-05, 16, 42, None, False, 0.1, <function BatchHardTripletLossDistanceFunction.cosine_distance at 0xfffe695b2440>, 0.25, 2)
+26-01-15 14:54:28 I a.e.a.s.active_learner:__init__:47 | [self-training] PoolBasedActiveLearnerWithSelfTraining(self_trainer=<active_learning_lab.experiments.active_learning.self_training.strategies.hast.HAST object at 0xfffe670f97b0>)
+26-01-15 14:54:28 I a.e.a.active_learning_experiment:run_initial_evaluation:509 | Initital training starting...
+26-01-15 14:54:28 I a.e.a.s.active_learner:_retrain:75 | [self-training] use_validation_set: False
+26-01-15 14:54:28 I s.i.p.c.base:__init__:104 | torch.version.cuda: 12.6
+26-01-15 14:54:28 I s.i.p.c.base:__init__:105 | torch.cuda.is_available(): True
+26-01-15 14:54:28 I s.i.p.c.base:__init__:107 | torch.cuda.current_device(): 0
+26-01-15 14:54:28 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+26-01-15 14:54:28 I warnings:_showwarnmsg_impl:30 |   warnings.warn(
+26-01-15 14:54:29 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /bert-base-uncased/resolve/main/config.json HTTP/1.1" 200 0
+26-01-15 14:54:29 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /bert-base-uncased/resolve/main/tokenizer_config.json HTTP/1.1" 200 0
+26-01-15 14:54:29 D u.connectionpool:_new_conn:1003 | Starting new HTTPS connection (1): api.mlflow-telemetry.io:443
+26-01-15 14:54:31 D u.connectionpool:_make_request:456 | https://api.mlflow-telemetry.io:443 "POST /log HTTP/1.1" 200 30
+26-01-15 14:54:32 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/small_text/integrations/transformers/classifiers/classification.py:425: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+26-01-15 14:54:32 I warnings:_showwarnmsg_impl:30 |   scaler = torch.cuda.amp.GradScaler(enabled=self.amp_args.use_amp)
+26-01-15 14:54:35 I s.u.logging:info:26 | Epoch: 1 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0538(train)	|	Acc: 22.2%(train)
+	Loss: 0.4612(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:54:38 I s.u.logging:info:26 | Epoch: 2 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0532(train)	|	Acc: 37.0%(train)
+	Loss: 0.4560(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:54:41 I s.u.logging:info:26 | Epoch: 3 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0500(train)	|	Acc: 40.7%(train)
+	Loss: 0.4471(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:54:43 I s.u.logging:info:26 | Epoch: 4 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0494(train)	|	Acc: 40.7%(train)
+	Loss: 0.4363(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:54:46 I s.u.logging:info:26 | Epoch: 5 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0461(train)	|	Acc: 55.6%(train)
+	Loss: 0.4288(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:54:49 I s.u.logging:info:26 | Epoch: 6 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0454(train)	|	Acc: 51.9%(train)
+	Loss: 0.4171(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:54:51 I s.u.logging:info:26 | Epoch: 7 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0430(train)	|	Acc: 63.0%(train)
+	Loss: 0.4160(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:54:54 I s.u.logging:info:26 | Epoch: 8 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0419(train)	|	Acc: 70.4%(train)
+	Loss: 0.4150(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:54:57 I s.u.logging:info:26 | Epoch: 9 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0408(train)	|	Acc: 66.7%(train)
+	Loss: 0.4133(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:54:59 I s.u.logging:info:26 | Epoch: 10 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0405(train)	|	Acc: 59.3%(train)
+	Loss: 0.4114(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:55:02 I s.u.logging:info:26 | Epoch: 11 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0409(train)	|	Acc: 59.3%(train)
+	Loss: 0.4101(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:55:05 I s.u.logging:info:26 | Epoch: 12 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0388(train)	|	Acc: 70.4%(train)
+	Loss: 0.4089(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:55:07 I s.u.logging:info:26 | Epoch: 13 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0405(train)	|	Acc: 63.0%(train)
+	Loss: 0.4082(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:55:10 I s.u.logging:info:26 | Epoch: 14 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0390(train)	|	Acc: 74.1%(train)
+	Loss: 0.4078(valid)	|	Acc: 33.3%(valid)
+26-01-15 14:55:13 I s.u.logging:info:26 | Epoch: 15 | 00:00:02
+	Train Set Size: 27
+	Loss: 0.0392(train)	|	Acc: 70.4%(train)
+	Loss: 0.4078(valid)	|	Acc: 33.3%(valid)
+26-01-15 15:04:39 I a.e.a.s.s.hast:get_pseudo_labeled_dataset:223 | knn_agreement: 12817 / 16384, sample_certainty: 0 / 16384
+26-01-15 15:04:39 I a.e.a.s.s.hast:_self_training_iteration:134 | [self-training-strategy] No pseudo-labels exceeded threshold. No self-training after thresholding.
+26-01-15 15:12:40 I a.e.a.s.s.base:_evaluate:198 | [self-training-strategy] Self-Training label distribution [7 7 8 8] .
+26-01-15 15:12:40 I a.e.a.s.s.base:_abort:164 | [self-training-strategy] Self-Training label distribution [7 7 8 8] .
+26-01-15 15:12:41 I a.e.a.active_learning_experiment:run_initial_evaluation:513 | Initital training finished...
+26-01-15 15:21:33 I a.e.a.active_learning_tracking:track:201 | 	Test  Acc: 33.8	TrainL  Acc: 76.7	Train  Acc: 34.2	
+26-01-15 15:21:33 I a.e.a.active_learning_tracking:track:204 | 	Test BAcc: 33.8	TrainL BAcc: 75.0	Train BAcc: 34.2	
+26-01-15 15:21:33 I a.e.a.active_learning_tracking:track:207 | 	Test  mF1: 33.8	TrainL  mF1: 76.7	Train  mF1: 34.2	
+26-01-15 15:21:33 I a.e.a.active_learning_tracking:track:210 | 	Test  MF1: 26.8	TrainL  MF1: 75.6	Train  MF1: 27.0	
+26-01-15 15:21:33 I a.e.a.active_learning_tracking:track:213 | 	Test  ECE:  3.3	TrainL  ECE: 39.3	Train  ECE:  3.1
+26-01-15 15:21:33 I a.e.a.active_learning_tracking:track:216 | 
+26-01-15 15:21:33 I a.e.a.active_learning_tracking:track:220 | 	Test F1 per class: 0=0.15,1=0.05,2=0.39,3=0.49
+26-01-15 15:21:33 I a.e.a.active_learning_tracking:track:225 | 	Train F1 per class: 0=0.14,1=0.04,2=0.40,3=0.50
+26-01-15 15:21:33 I a.e.a.active_learning_tracking:track:226 | 
+26-01-15 15:21:33 I a.e.a.active_learning_experiment:run_query:553 | ## Run: 1 / Query: 1 [labeled_pool_size=30]
+26-01-15 15:21:33 I a.e.a.active_learning_logging:log_query:15 | ## Query Result [query_size=10]:
+3 HP drops plans to put Compaq technology into HP-UX Hewlett-Packard Co. (HP) has abandoned plans to integrate a number of advanced technologies it acquired in its 2002 purchase of Compaq Computer Corp.
+1 Assault in Anaheim: Sox bury Angels Johnny Damon officially laid  quot;Cowboy Up quot; to rest as the Red Sox #39; identifying slogan prior to the start of their American League Division Series yesterday at Angel Stadium.
+3 Hacker Hits California University Computer  SAN FRANCISCO (Reuters) - A computer hacker accessed names  and Social Security numbers of about 1.4 million Californians  after breaking into a University of California, Berkeley,  computer system in perhaps the worst attack of its kind ever  suffered by the school, officials said on Tuesday.
+3 Four sentenced for online porn Four men were sentenced to termed imprisonment Thursday in Beijing for creating and profiting from pornographic websites. Liang Hongbin, Li Yufei, Yu Jianhong, and Chen Dong #39;s pornographic 
+1 Johnson bound for Yankees: report CBC SPORTS ONLINE - The Arizona Diamondbacks, who made a big splash before and during baseball #39;s winter meetings, soon could be facing life without the Big Unit.
+
+26-01-15 15:21:33 I a.e.a.active_learning_logging:log_class_distribution:23 | Class Distribution: [7 7 8 8]
+26-01-15 15:21:34 I a.e.a.s.active_learner:_retrain:75 | [self-training] use_validation_set: False
+26-01-15 15:21:34 I s.i.p.c.base:__init__:104 | torch.version.cuda: 12.6
+26-01-15 15:21:34 I s.i.p.c.base:__init__:105 | torch.cuda.is_available(): True
+26-01-15 15:21:34 I s.i.p.c.base:__init__:107 | torch.cuda.current_device(): 0
+26-01-15 15:21:34 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+26-01-15 15:21:34 I warnings:_showwarnmsg_impl:30 |   warnings.warn(
+26-01-15 15:21:34 D u.connectionpool:_get_conn:273 | Resetting dropped connection: huggingface.co
+26-01-15 15:21:35 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /bert-base-uncased/resolve/main/config.json HTTP/1.1" 200 0
+26-01-15 15:21:36 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /bert-base-uncased/resolve/main/tokenizer_config.json HTTP/1.1" 200 0
+26-01-15 15:21:37 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/small_text/integrations/transformers/classifiers/classification.py:425: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+26-01-15 15:21:37 I warnings:_showwarnmsg_impl:30 |   scaler = torch.cuda.amp.GradScaler(enabled=self.amp_args.use_amp)
+26-01-15 15:21:40 I s.u.logging:info:26 | Epoch: 1 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0409(train)	|	Acc: 27.8%(train)
+	Loss: 0.3535(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:21:43 I s.u.logging:info:26 | Epoch: 2 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0413(train)	|	Acc: 27.8%(train)
+	Loss: 0.3409(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:21:46 I s.u.logging:info:26 | Epoch: 3 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0384(train)	|	Acc: 27.8%(train)
+	Loss: 0.3294(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:21:48 I s.u.logging:info:26 | Epoch: 4 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0370(train)	|	Acc: 30.6%(train)
+	Loss: 0.3294(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:21:51 I s.u.logging:info:26 | Epoch: 5 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0368(train)	|	Acc: 36.1%(train)
+	Loss: 0.3290(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:21:54 I s.u.logging:info:26 | Epoch: 6 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0357(train)	|	Acc: 44.4%(train)
+	Loss: 0.3254(valid)	|	Acc: 50.0%(valid)
+26-01-15 15:21:57 I s.u.logging:info:26 | Epoch: 7 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0345(train)	|	Acc: 47.2%(train)
+	Loss: 0.3213(valid)	|	Acc: 50.0%(valid)
+26-01-15 15:21:59 I s.u.logging:info:26 | Epoch: 8 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0343(train)	|	Acc: 52.8%(train)
+	Loss: 0.3181(valid)	|	Acc: 50.0%(valid)
+26-01-15 15:22:02 I s.u.logging:info:26 | Epoch: 9 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0324(train)	|	Acc: 52.8%(train)
+	Loss: 0.3156(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:22:05 I s.u.logging:info:26 | Epoch: 10 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0331(train)	|	Acc: 47.2%(train)
+	Loss: 0.3138(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:22:08 I s.u.logging:info:26 | Epoch: 11 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0312(train)	|	Acc: 58.3%(train)
+	Loss: 0.3125(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:22:11 I s.u.logging:info:26 | Epoch: 12 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0309(train)	|	Acc: 58.3%(train)
+	Loss: 0.3119(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:22:13 I s.u.logging:info:26 | Epoch: 13 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0315(train)	|	Acc: 58.3%(train)
+	Loss: 0.3117(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:22:16 I s.u.logging:info:26 | Epoch: 14 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0312(train)	|	Acc: 55.6%(train)
+	Loss: 0.3116(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:22:19 I s.u.logging:info:26 | Epoch: 15 | 00:00:02
+	Train Set Size: 36
+	Loss: 0.0310(train)	|	Acc: 58.3%(train)
+	Loss: 0.3116(valid)	|	Acc: 25.0%(valid)
+26-01-15 15:31:47 I a.e.a.s.s.hast:get_pseudo_labeled_dataset:223 | knn_agreement: 14218 / 16384, sample_certainty: 191 / 16384
+26-01-15 15:31:47 I a.e.a.s.s.base:_train:216 | [self-training-strategy] num_iterations_new=1
+26-01-15 15:31:52 I s.u.logging:info:26 | Epoch: 1 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0001(train)	|	Acc: 93.2%(train)
+	Loss: 0.0295(valid)	|	Acc: 83.3%(valid)
+26-01-15 15:31:57 I s.u.logging:info:26 | Epoch: 2 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0001(train)	|	Acc: 90.8%(train)
+	Loss: 0.0246(valid)	|	Acc: 83.3%(valid)
+26-01-15 15:32:02 I s.u.logging:info:26 | Epoch: 3 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0001(train)	|	Acc: 92.8%(train)
+	Loss: 0.0193(valid)	|	Acc: 83.3%(valid)
+26-01-15 15:32:08 I s.u.logging:info:26 | Epoch: 4 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0001(train)	|	Acc: 93.2%(train)
+	Loss: 0.0170(valid)	|	Acc: 83.3%(valid)
+26-01-15 15:32:13 I s.u.logging:info:26 | Epoch: 5 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0001(train)	|	Acc: 94.7%(train)
+	Loss: 0.0170(valid)	|	Acc: 83.3%(valid)
+26-01-15 15:32:18 I s.u.logging:info:26 | Epoch: 6 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0000(train)	|	Acc: 94.7%(train)
+	Loss: 0.0146(valid)	|	Acc: 87.5%(valid)
+26-01-15 15:32:23 I s.u.logging:info:26 | Epoch: 7 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0000(train)	|	Acc: 96.1%(train)
+	Loss: 0.0135(valid)	|	Acc: 83.3%(valid)
+26-01-15 15:32:28 I s.u.logging:info:26 | Epoch: 8 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0001(train)	|	Acc: 95.7%(train)
+	Loss: 0.0132(valid)	|	Acc: 83.3%(valid)
+26-01-15 15:32:34 I s.u.logging:info:26 | Epoch: 9 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0000(train)	|	Acc: 97.1%(train)
+	Loss: 0.0136(valid)	|	Acc: 87.5%(valid)
+26-01-15 15:32:39 I s.u.logging:info:26 | Epoch: 10 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0000(train)	|	Acc: 97.1%(train)
+	Loss: 0.0144(valid)	|	Acc: 87.5%(valid)
+26-01-15 15:32:44 I s.u.logging:info:26 | Epoch: 11 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0000(train)	|	Acc: 97.6%(train)
+	Loss: 0.0135(valid)	|	Acc: 91.7%(valid)
+26-01-15 15:32:49 I s.u.logging:info:26 | Epoch: 12 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0000(train)	|	Acc: 98.6%(train)
+	Loss: 0.0126(valid)	|	Acc: 91.7%(valid)
+26-01-15 15:32:54 I s.u.logging:info:26 | Epoch: 13 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0000(train)	|	Acc: 98.6%(train)
+	Loss: 0.0123(valid)	|	Acc: 91.7%(valid)
+26-01-15 15:32:58 D s.t.early_stopping:check_early_stop:127 | Early stopping: Threshold exceeded. [value=0.9903381642512077, threshold=0.99]
+26-01-15 15:33:00 I s.u.logging:info:26 | Epoch: 14 | 00:00:05
+	Train Set Size: 207
+	Loss: 0.0000(train)	|	Acc: 99.0%(train)
+	Loss: 0.0123(valid)	|	Acc: 91.7%(valid)
+26-01-15 15:41:05 I a.e.a.s.s.base:_evaluate:198 | [self-training-strategy] Self-Training label distribution [199   8  13  11] .
+26-01-15 15:41:05 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1731: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+26-01-15 15:41:05 I warnings:_showwarnmsg_impl:30 |   _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+26-01-15 15:41:06 I a.e.a.active_learning_logging:log_class_distribution:23 | Class Distribution: [11  8 10 11]
+26-01-15 15:49:57 I a.e.a.active_learning_tracking:track:201 | 	Test  Acc: 63.4	TrainL  Acc: 86.7	Train  Acc: 62.9	
+26-01-15 15:49:57 I a.e.a.active_learning_tracking:track:204 | 	Test BAcc: 63.4	TrainL BAcc: 87.1	Train BAcc: 62.9	
+26-01-15 15:49:57 I a.e.a.active_learning_tracking:track:207 | 	Test  mF1: 63.4	TrainL  mF1: 86.7	Train  mF1: 62.9	
+26-01-15 15:49:57 I a.e.a.active_learning_tracking:track:210 | 	Test  MF1: 62.9	TrainL  MF1: 87.0	Train  MF1: 62.3	
+26-01-15 15:49:57 I a.e.a.active_learning_tracking:track:213 | 	Test  ECE: 17.5	TrainL  ECE: 26.2	Train  ECE: 17.1
+26-01-15 15:49:57 I a.e.a.active_learning_tracking:track:216 | 
+26-01-15 15:49:57 I a.e.a.active_learning_tracking:track:220 | 	Test F1 per class: 0=0.65,1=0.78,2=0.48,3=0.61
+26-01-15 15:49:58 I a.e.a.active_learning_tracking:track:225 | 	Train F1 per class: 0=0.64,1=0.79,2=0.47,3=0.59
+26-01-15 15:49:58 I a.e.a.active_learning_tracking:track:226 | 
+26-01-15 15:49:58 I a.e.a.active_learning_experiment:execute:429 | Query 1 class distribution: [4 1 2 3]
+26-01-15 15:49:58 I a.e.a.active_learning_experiment:run_query:553 | ## Run: 1 / Query: 2 [labeled_pool_size=40]
+26-01-15 15:49:58 I a.e.a.active_learning_logging:log_query:15 | ## Query Result [query_size=10]:
+3 Men and Women More Different Than Thought Beyond the tired cliches and sperm-and-egg basics taught in grade school science class, researchers are discovering that men and women are even more different than anyone realized.
+3 EU to clear Oracle's PeopleSoft bid (TheDeal.com) TheDeal.com - A source says Europe's antitrust watchdog has had a change of heart on the deal following the U.S. DOJ's loss on the case in court.
+1 Jets Turn to Carter to Back Up Pennington Dissatisfied by the performance of three backups who have never taken a regular-season snap in the N.F.L., the Jets signed Quincy Carter.
+0 Syria's grip on Lebanon tested The dominance of Damascus in Lebanese politics gives rise to a new opposition leader.
+2 TECH BUZZ: Yahoo, Adobe team up for new Web services Stepping up the battle of online search and services, Yahoo Inc. and Adobe Systems Inc. have joined forces to tap each other #39;s customers and put Web search features into Adobe #39;s popular Acrobat Reader software.
+
+26-01-15 15:49:58 I a.e.a.active_learning_logging:log_class_distribution:23 | Class Distribution: [11  8 10 11]
+26-01-15 15:49:58 I a.e.a.s.active_learner:_retrain:75 | [self-training] use_validation_set: False
+26-01-15 15:49:58 I s.i.p.c.base:__init__:104 | torch.version.cuda: 12.6
+26-01-15 15:49:58 I s.i.p.c.base:__init__:105 | torch.cuda.is_available(): True
+26-01-15 15:49:58 I s.i.p.c.base:__init__:107 | torch.cuda.current_device(): 0
+26-01-15 15:49:58 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+26-01-15 15:49:58 I warnings:_showwarnmsg_impl:30 |   warnings.warn(
+26-01-15 15:49:58 D u.connectionpool:_get_conn:273 | Resetting dropped connection: huggingface.co
+26-01-15 15:50:00 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /bert-base-uncased/resolve/main/config.json HTTP/1.1" 200 0
+26-01-15 15:50:00 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /bert-base-uncased/resolve/main/tokenizer_config.json HTTP/1.1" 200 0
+26-01-15 15:50:02 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/small_text/integrations/transformers/classifiers/classification.py:425: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+26-01-15 15:50:02 I warnings:_showwarnmsg_impl:30 |   scaler = torch.cuda.amp.GradScaler(enabled=self.amp_args.use_amp)
+26-01-15 15:50:05 I s.u.logging:info:26 | Epoch: 1 | 00:00:02
+	Train Set Size: 45
+	Loss: 0.0672(train)	|	Acc: 17.8%(train)
+	Loss: 0.3206(valid)	|	Acc: 20.0%(valid)
+26-01-15 15:50:08 I s.u.logging:info:26 | Epoch: 2 | 00:00:03
+	Train Set Size: 45
+	Loss: 0.0678(train)	|	Acc: 20.0%(train)
+	Loss: 0.2807(valid)	|	Acc: 20.0%(valid)
+26-01-15 15:50:11 I s.u.logging:info:26 | Epoch: 3 | 00:00:03
+	Train Set Size: 45
+	Loss: 0.0562(train)	|	Acc: 33.3%(train)
+	Loss: 0.2493(valid)	|	Acc: 60.0%(valid)
+26-01-15 15:50:14 I s.u.logging:info:26 | Epoch: 4 | 00:00:03
+	Train Set Size: 45
+	Loss: 0.0554(train)	|	Acc: 48.9%(train)
+	Loss: 0.2423(valid)	|	Acc: 40.0%(valid)
+26-01-15 15:50:17 I s.u.logging:info:26 | Epoch: 5 | 00:00:03
+	Train Set Size: 45
+	Loss: 0.0461(train)	|	Acc: 62.2%(train)
+	Loss: 0.2387(valid)	|	Acc: 40.0%(valid)
+26-01-15 15:50:20 I s.u.logging:info:26 | Epoch: 6 | 00:00:03
+	Train Set Size: 45
+	Loss: 0.0407(train)	|	Acc: 64.4%(train)
+	Loss: 0.2393(valid)	|	Acc: 40.0%(valid)
+26-01-15 15:50:23 I s.u.logging:info:26 | Epoch: 7 | 00:00:03
+	Train Set Size: 45
+	Loss: 0.0422(train)	|	Acc: 66.7%(train)
+	Loss: 0.2392(valid)	|	Acc: 40.0%(valid)
+26-01-15 15:50:26 I s.u.logging:info:26 | Epoch: 8 | 00:00:02
+	Train Set Size: 45
+	Loss: 0.0324(train)	|	Acc: 71.1%(train)
+	Loss: 0.2392(valid)	|	Acc: 40.0%(valid)
+26-01-15 15:50:29 I s.u.logging:info:26 | Epoch: 9 | 00:00:03
+	Train Set Size: 45
+	Loss: 0.0385(train)	|	Acc: 73.3%(train)
+	Loss: 0.2394(valid)	|	Acc: 40.0%(valid)
+26-01-15 15:50:32 I s.u.logging:info:26 | Epoch: 10 | 00:00:03
+	Train Set Size: 45
+	Loss: 0.0361(train)	|	Acc: 68.9%(train)
+	Loss: 0.2432(valid)	|	Acc: 40.0%(valid)
+26-01-15 15:50:33 D s.t.early_stopping:_check_for_improvement:162 | Early stopping: Patience exceeded. [value=6, patience=5]
+26-01-15 15:50:35 I s.u.logging:info:26 | Epoch: 11 | 00:00:03
+	Train Set Size: 45
+	Loss: 0.0401(train)	|	Acc: 64.4%(train)
+	Loss: 0.2435(valid)	|	Acc: 40.0%(valid)
+26-01-15 16:00:03 I a.e.a.s.s.hast:get_pseudo_labeled_dataset:223 | knn_agreement: 12554 / 16384, sample_certainty: 2965 / 16384
+26-01-15 16:00:03 I a.e.a.s.s.base:_train:216 | [self-training-strategy] num_iterations_new=1
+26-01-15 16:00:39 I s.u.logging:info:26 | Epoch: 1 | 00:00:36
+	Train Set Size: 2412
+	Loss: 0.0000(train)	|	Acc: 98.8%(train)
+	Loss: 0.0059(valid)	|	Acc: 98.9%(valid)
+26-01-15 16:01:14 D s.t.early_stopping:check_early_stop:127 | Early stopping: Threshold exceeded. [value=0.9933665008291874, threshold=0.99]
+26-01-15 16:01:16 I s.u.logging:info:26 | Epoch: 2 | 00:00:36
+	Train Set Size: 2412
+	Loss: 0.0000(train)	|	Acc: 99.3%(train)
+	Loss: 0.0021(valid)	|	Acc: 98.9%(valid)
+26-01-15 16:09:19 I a.e.a.s.s.base:_evaluate:198 | [self-training-strategy] Self-Training label distribution [2020  113  366  182] .
+26-01-15 16:09:19 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1731: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+26-01-15 16:09:19 I warnings:_showwarnmsg_impl:30 |   _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+26-01-15 16:09:19 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1731: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+26-01-15 16:09:19 I warnings:_showwarnmsg_impl:30 |   _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+26-01-15 16:09:20 I a.e.a.active_learning_logging:log_class_distribution:23 | Class Distribution: [12 10 12 16]
+26-01-15 16:18:11 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/sklearn/metrics/_classification.py:1731: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 in labels with no predicted samples. Use `zero_division` parameter to control this behavior.
+26-01-15 16:18:11 I warnings:_showwarnmsg_impl:30 |   _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+26-01-15 16:18:11 I a.e.a.active_learning_tracking:track:201 | 	Test  Acc: 34.4	TrainL  Acc: 57.5	Train  Acc: 34.4	
+26-01-15 16:18:11 I a.e.a.active_learning_tracking:track:204 | 	Test BAcc: 34.4	TrainL BAcc: 56.5	Train BAcc: 34.4	
+26-01-15 16:18:11 I a.e.a.active_learning_tracking:track:207 | 	Test  mF1: 34.4	TrainL  mF1: 57.5	Train  mF1: 34.4	
+26-01-15 16:18:11 I a.e.a.active_learning_tracking:track:210 | 	Test  MF1: 23.8	TrainL  MF1: 50.6	Train  MF1: 23.8	
+26-01-15 16:18:11 I a.e.a.active_learning_tracking:track:213 | 	Test  ECE: 26.2	TrainL  ECE: 19.8	Train  ECE: 26.0
+26-01-15 16:18:11 I a.e.a.active_learning_tracking:track:216 | 
+26-01-15 16:18:11 I a.e.a.active_learning_tracking:track:220 | 	Test F1 per class: 0=0.48,1=0.08,2=0.01,3=0.38
+26-01-15 16:18:11 I a.e.a.active_learning_tracking:track:225 | 	Train F1 per class: 0=0.48,1=0.08,2=0.01,3=0.38
+26-01-15 16:18:11 I a.e.a.active_learning_tracking:track:226 | 
+26-01-15 16:18:11 I a.e.a.active_learning_experiment:execute:429 | Query 2 class distribution: [1 2 2 5]
+26-01-15 16:18:11 I a.e.a.active_learning_experiment:run_query:553 | ## Run: 1 / Query: 3 [labeled_pool_size=50]
+26-01-15 16:18:11 I a.e.a.active_learning_logging:log_query:15 | ## Query Result [query_size=10]:
+2 RMI Tentative Agreement Reached The thought of spending a second year in a lockout was one of the reasons why a tentative agreement was reached between RMI union officials and the companys management.
+0 Sirens to Wail Across China to Mark 1931 Japan Attack  BEIJING (Reuters) - Sirens were due to wail across more  than 100 Chinese cities on Saturday to commemorate the 73rd  anniversary of the start of Japan's invasion of China, state  media said.
+2 Currencies: ECB comment pares euro #39;s gains on dollar NEW YORK The dollar edged higher against the euro and the Swiss franc on Monday after the head of the European Central Bank said the euro-zone curreny #39;s recent climb against the dollar was  quot;brutal quot; and unwelcome.
+0 Sri Lanka attack raises tension Members of the Sinhala and Tamil communities have clashed again in eastern Sri Lanka after a grenade attack on a bus left one person dead.
+1 Rose faces struggle to hit top 40 Justin Rose fell five strokes from the lead, even before starting his second round at the Chrysler Classic of Greensboro yesterday.
+
+26-01-15 16:18:11 I a.e.a.active_learning_logging:log_class_distribution:23 | Class Distribution: [12 10 12 16]
+26-01-15 16:18:12 I a.e.a.s.active_learner:_retrain:75 | [self-training] use_validation_set: False
+26-01-15 16:18:12 I s.i.p.c.base:__init__:104 | torch.version.cuda: 12.6
+26-01-15 16:18:12 I s.i.p.c.base:__init__:105 | torch.cuda.is_available(): True
+26-01-15 16:18:12 I s.i.p.c.base:__init__:107 | torch.cuda.current_device(): 0
+26-01-15 16:18:12 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/huggingface_hub/file_download.py:1132: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+26-01-15 16:18:12 I warnings:_showwarnmsg_impl:30 |   warnings.warn(
+26-01-15 16:18:12 D u.connectionpool:_get_conn:273 | Resetting dropped connection: huggingface.co
+26-01-15 16:18:14 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /bert-base-uncased/resolve/main/config.json HTTP/1.1" 200 0
+26-01-15 16:18:14 D u.connectionpool:_make_request:456 | https://huggingface.co:443 "HEAD /bert-base-uncased/resolve/main/tokenizer_config.json HTTP/1.1" 200 0
+26-01-15 16:18:15 I warnings:_showwarnmsg_impl:30 | /mnt/disk1T/liyijuan/anaconda3/traffic/lib/python3.10/site-packages/small_text/integrations/transformers/classifiers/classification.py:425: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+26-01-15 16:18:15 I warnings:_showwarnmsg_impl:30 |   scaler = torch.cuda.amp.GradScaler(enabled=self.amp_args.use_amp)
+26-01-15 16:18:18 I s.u.logging:info:26 | Epoch: 1 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0560(train)	|	Acc: 20.4%(train)
+	Loss: 0.2343(valid)	|	Acc: 33.3%(valid)
+26-01-15 16:18:22 I s.u.logging:info:26 | Epoch: 2 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0533(train)	|	Acc: 22.2%(train)
+	Loss: 0.2164(valid)	|	Acc: 33.3%(valid)
+26-01-15 16:18:25 I s.u.logging:info:26 | Epoch: 3 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0489(train)	|	Acc: 33.3%(train)
+	Loss: 0.2138(valid)	|	Acc: 50.0%(valid)
+26-01-15 16:18:28 I s.u.logging:info:26 | Epoch: 4 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0483(train)	|	Acc: 51.9%(train)
+	Loss: 0.2126(valid)	|	Acc: 33.3%(valid)
+26-01-15 16:18:31 I s.u.logging:info:26 | Epoch: 5 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0452(train)	|	Acc: 40.7%(train)
+	Loss: 0.2028(valid)	|	Acc: 33.3%(valid)
+26-01-15 16:18:34 I s.u.logging:info:26 | Epoch: 6 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0444(train)	|	Acc: 48.1%(train)
+	Loss: 0.1928(valid)	|	Acc: 50.0%(valid)
+26-01-15 16:18:37 I s.u.logging:info:26 | Epoch: 7 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0421(train)	|	Acc: 59.3%(train)
+	Loss: 0.1839(valid)	|	Acc: 66.7%(valid)
+26-01-15 16:18:40 I s.u.logging:info:26 | Epoch: 8 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0418(train)	|	Acc: 63.0%(train)
+	Loss: 0.1789(valid)	|	Acc: 50.0%(valid)
+26-01-15 16:18:43 I s.u.logging:info:26 | Epoch: 9 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0384(train)	|	Acc: 64.8%(train)
+	Loss: 0.1763(valid)	|	Acc: 66.7%(valid)
+26-01-15 16:18:46 I s.u.logging:info:26 | Epoch: 10 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0372(train)	|	Acc: 79.6%(train)
+	Loss: 0.1729(valid)	|	Acc: 66.7%(valid)
+26-01-15 16:18:49 I s.u.logging:info:26 | Epoch: 11 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0369(train)	|	Acc: 77.8%(train)
+	Loss: 0.1700(valid)	|	Acc: 66.7%(valid)
+26-01-15 16:18:52 I s.u.logging:info:26 | Epoch: 12 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0346(train)	|	Acc: 75.9%(train)
+	Loss: 0.1677(valid)	|	Acc: 66.7%(valid)
+26-01-15 16:18:55 I s.u.logging:info:26 | Epoch: 13 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0348(train)	|	Acc: 79.6%(train)
+	Loss: 0.1662(valid)	|	Acc: 66.7%(valid)
+26-01-15 16:18:59 I s.u.logging:info:26 | Epoch: 14 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0351(train)	|	Acc: 79.6%(train)
+	Loss: 0.1659(valid)	|	Acc: 66.7%(valid)
+26-01-15 16:19:02 I s.u.logging:info:26 | Epoch: 15 | 00:00:03
+	Train Set Size: 54
+	Loss: 0.0345(train)	|	Acc: 79.6%(train)
+	Loss: 0.1659(valid)	|	Acc: 66.7%(valid)

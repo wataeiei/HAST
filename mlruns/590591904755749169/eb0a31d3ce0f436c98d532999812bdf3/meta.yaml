@@ -1,0 +1,14 @@
+artifact_uri: file:///mnt/disk1T/liyijuan/self-training-for-sample-efficient-active-learning-main/mlruns/590591904755749169/eb0a31d3ce0f436c98d532999812bdf3/artifacts
+end_time: 1768459912974
+entry_point_name: ''
+experiment_id: '590591904755749169'
+lifecycle_stage: active
+run_id: eb0a31d3ce0f436c98d532999812bdf3
+run_name: enchanting-sow-271
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1768456685665
+status: 3
+tags: []
+user_id: liyijuan
